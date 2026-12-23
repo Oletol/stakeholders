@@ -138,7 +138,7 @@ assets/  (db.js, group.js, cna.js, experts.js, kanban.js, seminar.js, admin.js, 
 | `seminarWorkspace/groupN` | архив: тексты из прежней версии страницы Stakeholder Analysis | показываются в Teacher panel |
 | `assessment/gN/links` | ссылки на работы команды (экспертиза, minutes, материалы курса) | команда и преподаватель |
 | `grades/` | баллы каждого студента | преподаватель; студент – только свои, после **Publish grades** |
-| `gradeNotes/gN` | заметки к баллам | только преподаватель |
+| `gradeNotes/gN` | комментарии к баллам | преподаватель; команда – только свои, после **Publish grades** |
 | `config/` | код курса, компании команд, открытый просмотр (`config/share`) | код — только преподаватель |
 | `admins/` | UID преподавателей | только преподаватель |
 

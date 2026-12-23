@@ -2,7 +2,7 @@
 // Database branches:
 //   assessment/gN/links/<task>/<id>  links attached by the team
 //   grades/<uid>/<task>              score of one student (written only by the teacher)
-//   gradeNotes/gN/<task>             notes on the score, visible only to the teacher
+//   gradeNotes/gN/<task>             teacher's comment for the team, visible to its students once grades are published
 //   config/gradesOpen                true = every student can see their own scores
 import { initGroup, status, esc, GROUPS } from "./group.js";
 import { uid, todayISO, formatDate } from "./db.js";
@@ -54,6 +54,7 @@ host.innerHTML = shown.map(g => `
   <section class="card team" id="team-${g}" data-g="${g}">
     <div class="team-head"><h2>Group ${g}<span data-company></span></h2><p data-names></p></div>
     <h3>Grades</h3><div data-grades></div>
+    ${G.isAdmin ? "" : `<div data-comments></div>`}
     <h3>Submitted links</h3><div class="subs">${LINK_TASKS.map(t => `
       <div class="sub" data-sub="${t.key}">
         <div class="sub-title">${esc(t.title)}</div>
@@ -61,7 +62,7 @@ host.innerHTML = shown.map(g => `
         <form data-add novalidate><input type="url" placeholder="https://…" aria-label="Link for ${esc(t.title)}, Group ${g}" maxlength="1500"><button class="btn small" type="submit">Attach link</button></form>
         <div class="form-msg" role="alert"></div>
       </div>`).join("")}</div>
-    ${G.isAdmin ? `<details class="notes"><summary>Notes on the scores · visible only to the teacher</summary><div class="notes-body">${TASKS.map(t => `
+    ${G.isAdmin ? `<details class="notes"><summary>Comments for students · the team sees them when grades are published</summary><div class="notes-body">${TASKS.map(t => `
       <label><span class="field-label">${esc(t.title)}</span><textarea rows="2" data-note="${t.key}" maxlength="4000"></textarea></label>`).join("")}</div></details>` : ""}
   </section>`).join("");
 const card = g => document.getElementById("team-" + g);
@@ -144,9 +145,21 @@ function editNote(el) {
   clearTimeout(el._t);
   el._t = setTimeout(async () => {
     try { await db.set(`gradeNotes/g${g}/${el.dataset.note}`, el.value.trim() ? el.value : null); status.saved(); }
-    catch (err) { status.error("Unable to save the note"); console.error(err); }
+    catch (err) { status.error("Unable to save the comment"); console.error(err); }
     delete el.dataset.dirty;
   }, 500);
+}
+
+// students: the teacher's comments of their own team, under the grades
+function renderComments() {
+  if (G.isAdmin) return;
+  const box = card(G.ownGroup).querySelector("[data-comments]");
+  const rec = gradesOpen ? notes["g" + G.ownGroup] || {} : {};
+  const list = TASKS.filter(t => String(rec[t.key] || "").trim());
+  const mine = grades[G.user.uid] || {};
+  box.innerHTML = list.length ? `<h3>Teacher's comments</h3><div class="comments">${list.map(t => `
+    <article class="comment"><header><b>${esc(t.title)}</b><span>${mine[t.key] == null ? "not graded yet" : `${esc(fmt(mine[t.key]))} / ${t.max}`}</span></header>
+    <p>${esc(String(rec[t.key]).trim())}</p></article>`).join("")}</div>` : "";
 }
 
 function renderNotes() {
@@ -255,12 +268,17 @@ if (G.isAdmin) {
 } else {
   G.onMembers(v => { members = { ["g" + G.ownGroup]: v }; renderHead(G.ownGroup); });
   members = { ["g" + G.ownGroup]: G.members };
-  let stop = null;
+  let stops = [];
   db.sub("config/gradesOpen", v => {
     gradesOpen = v === true;
-    if (stop) { stop(); stop = null; }
-    if (gradesOpen) stop = db.sub(`grades/${G.user.uid}`, x => { grades = { [G.user.uid]: x || {} }; renderGrades(G.ownGroup); }, err => console.error(err));
+    stops.forEach(f => f && f());
+    stops = [];
+    if (gradesOpen) stops = [
+      db.sub(`grades/${G.user.uid}`, x => { grades = { [G.user.uid]: x || {} }; renderGrades(G.ownGroup); renderComments(); }, err => console.error(err)),
+      db.sub(`gradeNotes/g${G.ownGroup}`, x => { notes = { ["g" + G.ownGroup]: x || {} }; renderComments(); }, err => console.error(err))
+    ];
     renderGrades(G.ownGroup);
+    renderComments();
   }, err => console.error(err));
 }
 

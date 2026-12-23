@@ -201,7 +201,10 @@
     },
     "gradeNotes": {
       ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
-      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "$g": {
+        ".read": "auth != null && root.child('users').child(auth.uid).child('group').val() === $g && root.child('config').child('gradesOpen').val() === true"
+      }
     }
   }
 }

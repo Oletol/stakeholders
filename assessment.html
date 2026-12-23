@@ -50,6 +50,11 @@ tr:last-child td,tr:last-child th{border-bottom:none}
 .notes summary{cursor:pointer;padding:10px 14px;font-weight:800;color:#12213f;font-size:.92rem}
 .notes-body{display:grid;gap:10px;padding:4px 14px 14px}
 .notes textarea{width:100%;border:1px solid #d7e0eb;border-radius:9px;padding:8px 9px;font:inherit;font-size:.9rem;background:#fbfcfe;resize:vertical;outline:none;field-sizing:content;min-height:44px}
+.comments{display:grid;gap:10px}
+.comment{border:1px solid #d9e1ec;border-left:4px solid #3f6fb0;border-radius:12px;padding:12px 16px;background:#fbfcfe}
+.comment header{display:flex;justify-content:space-between;gap:12px;color:#12213f}
+.comment header span{white-space:nowrap;font-weight:800;color:#29405f}
+.comment p{margin:6px 0 0;white-space:pre-line;max-width:78ch;overflow-wrap:break-word}
 .tool{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 0}
 .tool+.tool{border-top:1px solid #e5eaf1}
 .tool b{color:#12213f}.tool p{margin:0;flex-basis:100%;color:#667085;font-size:.88rem}
@@ -88,7 +93,7 @@ input[type=file]{font:inherit;font-size:.88rem;max-width:100%}
 <section class="card" id="teacherTools" hidden>
 <h2>Teacher tools</h2>
 <div class="tool"><b>Grades</b><span class="share-state off" id="openState">Hidden from students</span><button class="btn small" id="openBtn" type="button">Publish grades</button>
-<p>Check the scores first, then publish. Each student sees only their own grades, never those of other students.</p></div>
+<p>Check the scores first, then publish. Each student sees only their own grades and the comments for their own team.</p></div>
 <div class="tool"><b>Suggested scores</b><input type="file" id="loadFile" accept=".json,application/json" aria-label="File with suggested scores"><button class="btn small" id="loadBtn" type="button">Load scores</button><span class="note" id="loadNote" role="status"></span>
 <p>Fills in only empty cells and never replaces a score you have entered. Keep the file on your computer and do not add it to the GitHub repository.</p></div>
 </section>
