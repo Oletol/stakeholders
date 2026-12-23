@@ -62,7 +62,7 @@ host.innerHTML = shown.map(g => `
         <form data-add novalidate><input type="url" placeholder="https://…" aria-label="Link for ${esc(t.title)}, Group ${g}" maxlength="1500"><button class="btn small" type="submit">Attach link</button></form>
         <div class="form-msg" role="alert"></div>
       </div>`).join("")}</div>
-    ${G.isAdmin ? `<details class="notes"><summary>Comments for students</summary><div class="notes-body">${TASKS.map(t => `
+    ${G.isAdmin ? `<details class="notes"><summary>Comments</summary><div class="notes-body">${TASKS.map(t => `
       <label><span class="field-label">${esc(t.title)}</span><textarea rows="2" data-note="${t.key}" maxlength="4000"></textarea></label>`).join("")}</div></details>` : ""}
   </section>`).join("");
 const card = g => document.getElementById("team-" + g);
