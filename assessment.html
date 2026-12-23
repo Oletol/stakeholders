@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessment</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#1f2937;background:#edf2f8;line-height:1.55}
+main{max-width:1180px;margin:0 auto;padding:24px 18px 80px}
+h1{margin:0 0 4px;color:#12213f;font-size:1.6rem}
+.lead{margin:0 0 18px;color:#667085}
+.card{background:#fff;border:1px solid #d9e1ec;border-radius:18px;box-shadow:0 12px 32px rgba(18,33,63,.08);padding:20px 22px;margin-bottom:16px;scroll-margin-top:14px}
+.card h2{margin:0 0 6px;color:#12213f;font-size:1.15rem}
+.card h3{margin:18px 0 8px;color:#273b60;font-size:.98rem}
+.card>p,.team-head p{margin:0 0 12px;color:#667085;font-size:.92rem}
+.card a{color:#294f8a;font-weight:700}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #d9e1ec;border-radius:12px;overflow:hidden}
+th,td{padding:9px 11px;text-align:left;vertical-align:middle;border-bottom:1px solid #d9e1ec;font-size:.9rem}
+thead th{background:#edf3fb;color:#12213f;font-size:.82rem}
+tr:last-child td,tr:last-child th{border-bottom:none}
+.pts{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.num{color:#667085;font-weight:800}
+.sum td{background:#f5f8fc;color:#12213f}
+.grades{min-width:900px}
+.grades thead th{vertical-align:bottom;line-height:1.3}
+.grades small{display:block;color:#667085;font-weight:600;font-size:.76rem}
+.grades tbody th{color:#12213f;font-weight:800;min-width:150px}
+.grades input{width:76px;border:1px solid #c5d1e0;border-radius:9px;padding:8px;font:inherit;font-size:.95rem;background:#fbfcfe;outline:none;font-variant-numeric:tabular-nums}
+.grades input:focus,.sub input:focus,.notes textarea:focus{border-color:#6b8fc0;box-shadow:0 0 0 3px rgba(63,111,176,.12);background:#fff}
+.grades input.bad{border-color:#a5281b;background:#fff7f8;color:#a5281b}
+.grades .total{white-space:nowrap;background:#f5f8fc;color:#12213f}
+.grades .total b{font-size:1.1rem}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sub{border:1px solid #d9e1ec;border-radius:12px;padding:12px 14px;background:#fbfcfe}
+.sub-title{font-weight:800;color:#12213f;font-size:.92rem}
+.sub ul{list-style:none;margin:8px 0;padding:0}
+.sub li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:6px 0;font-size:.88rem}
+.sub li a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub li .by{grid-row:2;color:#667085;font-size:.8rem}
+.sub li .row-del{grid-column:2;grid-row:1/span 2}
+.sub li.none{display:block;color:#667085}
+.sub form{display:flex;gap:6px}
+.sub input{flex:1;min-width:0;border:1px solid #d7e0eb;border-radius:9px;padding:8px 9px;font:inherit;font-size:.88rem;background:#fff;outline:none}
+.btn{border:none;background:#12213f;color:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#213d6d}.btn.small{font-size:.84rem;padding:8px 11px}
+.form-msg{font-size:.82rem;font-weight:700;color:#8d4550;margin-top:4px}
+.notes{margin-top:16px;border:1px solid #d9e1ec;border-radius:12px}
+.notes summary{cursor:pointer;padding:10px 14px;font-weight:800;color:#12213f;font-size:.92rem}
+.notes-body{display:grid;gap:10px;padding:4px 14px 14px}
+.notes textarea{width:100%;border:1px solid #d7e0eb;border-radius:9px;padding:8px 9px;font:inherit;font-size:.9rem;background:#fbfcfe;resize:vertical;outline:none;field-sizing:content;min-height:44px}
+.tool{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 0}
+.tool+.tool{border-top:1px solid #e5eaf1}
+.tool b{color:#12213f}.tool p{margin:0;flex-basis:100%;color:#667085;font-size:.88rem}
+.share-state{font-size:.86rem;font-weight:800}.share-state.on{color:#2f6f5e}.share-state.off{color:#667085}
+.note{font-size:.84rem;font-weight:700}.note.ok{color:#2f6f5e}.note.err{color:#8d4550}
+input[type=file]{font:inherit;font-size:.88rem;max-width:100%}
+@media(max-width:860px){.subs{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-bar"><div class="site-bar-inner">
+<a class="site-title" href="index.html">Stakeholder Communication</a>
+<nav class="site-links" aria-label="Site pages">
+<a href="index.html" data-keep-group>Stakeholder Analysis</a>
+<a href="cna.html" data-keep-group>Comprehensive Needs Analysis</a>
+<a href="experts.html" data-keep-group>Working with Experts</a>
+<a href="coursemap.html" data-keep-group>Course Map</a>
+<a href="kanban.html" data-keep-group>Kanban</a>
+<a href="assessment.html" data-keep-group aria-current="page">Assessment</a>
+</nav></div></header>
+<div class="group-bar" id="groupBar"></div>
+
+<main>
+<h1>Assessment</h1>
+<p class="lead">Seven tasks, 100 points in total. Teams submit work together; every student receives an individual grade.</p>
+
+<section class="card">
+<h2>Tasks and points</h2>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Task</th><th>What to do</th><th>What is assessed</th><th class="pts">Points</th></tr></thead>
+<tbody id="taskRows"></tbody>
+</table></div>
+</section>
+
+<section class="card" id="teacherTools" hidden>
+<h2>Teacher tools</h2>
+<div class="tool"><b>Grades</b><span class="share-state off" id="openState">Hidden from students</span><button class="btn small" id="openBtn" type="button">Publish grades</button>
+<p>Check the scores first, then publish. Each student sees only their own grades, never those of other students.</p></div>
+<div class="tool"><b>Suggested scores</b><input type="file" id="loadFile" accept=".json,application/json" aria-label="File with suggested scores"><button class="btn small" id="loadBtn" type="button">Load scores</button><span class="note" id="loadNote" role="status"></span>
+<p>Fills in only empty cells and never replaces a score you have entered. Keep the file on your computer and do not add it to the GitHub repository.</p></div>
+</section>
+
+<div id="teams"></div>
+</main>
+
+<script>
+/* Shown only when a page is opened directly from disk, where sign-in and live data cannot work */
+if (location.protocol === "file:") document.addEventListener("DOMContentLoaded", function () {
+  var d = document.createElement("div");
+  d.className = "file-warning";
+  d.innerHTML = "<b>This page is opened as a file from the computer.</b> Sign-in, answer fields and live data work only on the published website, or in Visual Studio Code via <b>Go Live</b> (Live Server extension).";
+  document.body.insertBefore(d, document.body.firstChild);
+});
+</script>
+<script type="module" src="assets/assessment.js"></script>
+</body>
+</html>
